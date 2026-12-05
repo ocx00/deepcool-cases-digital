@@ -11,19 +11,21 @@
     <MajorUpgrade DowngradeErrorMessage="已经安装了更新版本的 DeepCool Cases Digital。" />
     <MediaTemplate EmbedCab="yes" />
 
-    <Property Id="CASEMODEL">
+    <Property Id="CASEMODEL" Secure="yes">
       <RegistrySearch Id="SearchCaseModel" Root="HKLM" Key="Software\DeepCool Cases Digital" Name="CaseModel" Type="raw" />
     </Property>
-    <Property Id="SHOWCPU" Value="1">
+    <Property Id="SHOWCPU" Value="1" Secure="yes">
       <RegistrySearch Id="SearchShowCpu" Root="HKLM" Key="Software\DeepCool Cases Digital" Name="ShowCpu" Type="raw" />
     </Property>
-    <Property Id="SHOWGPU" Value="1">
+    <Property Id="SHOWGPU" Value="1" Secure="yes">
       <RegistrySearch Id="SearchShowGpu" Root="HKLM" Key="Software\DeepCool Cases Digital" Name="ShowGpu" Type="raw" />
     </Property>
-    <Property Id="REFRESHSECONDS" Value="2 秒">
+    <Property Id="SHOWCPU_REG" Value="1" Secure="yes" />
+    <Property Id="SHOWGPU_REG" Value="1" Secure="yes" />
+    <Property Id="REFRESHSECONDS" Value="2 秒" Secure="yes">
       <RegistrySearch Id="SearchRefreshSeconds" Root="HKLM" Key="Software\DeepCool Cases Digital" Name="RefreshSeconds" Type="raw" />
     </Property>
-    <Property Id="SWITCHAFTERREFRESHES" Value="3 次刷新">
+    <Property Id="SWITCHAFTERREFRESHES" Value="3 次刷新" Secure="yes">
       <RegistrySearch Id="SearchSwitchAfterRefreshes" Root="HKLM" Key="Software\DeepCool Cases Digital" Name="SwitchAfterRefreshes" Type="raw" />
     </Property>
     <WixVariable Id="WixUICostingPopupOptOut" Value="0" />
@@ -81,8 +83,8 @@
       <Component Id="AppConfiguration" Guid="32D089BD-4D7B-4F04-B060-4F92C6052971">
         <RegistryKey Root="HKLM" Key="Software\DeepCool Cases Digital">
           <RegistryValue Name="CaseModel" Type="string" Value="[CASEMODEL]" KeyPath="yes" />
-          <RegistryValue Name="ShowCpu" Type="integer" Value="[SHOWCPU]" />
-          <RegistryValue Name="ShowGpu" Type="integer" Value="[SHOWGPU]" />
+          <RegistryValue Name="ShowCpu" Type="integer" Value="[SHOWCPU_REG]" />
+          <RegistryValue Name="ShowGpu" Type="integer" Value="[SHOWGPU_REG]" />
           <RegistryValue Name="RefreshSeconds" Type="string" Value="[REFRESHSECONDS]" />
           <RegistryValue Name="SwitchAfterRefreshes" Type="string" Value="[SWITCHAFTERREFRESHES]" />
         </RegistryKey>
@@ -193,6 +195,10 @@
           <Publish Event="NewDialog" Value="DeepCoolCaseDlg" />
         </Control>
         <Control Id="Install" Type="PushButton" X="321" Y="304" Width="70" Height="22" Default="yes" Text="安装(&amp;I)">
+          <Publish Property="SHOWCPU_REG" Value="1" Condition="SHOWCPU AND SHOWCPU &lt;&gt; &quot;#0&quot; AND SHOWCPU &lt;&gt; &quot;0&quot;" />
+          <Publish Property="SHOWCPU_REG" Value="0" Condition="NOT SHOWCPU OR SHOWCPU = &quot;#0&quot; OR SHOWCPU = &quot;0&quot;" />
+          <Publish Property="SHOWGPU_REG" Value="1" Condition="SHOWGPU AND SHOWGPU &lt;&gt; &quot;#0&quot; AND SHOWGPU &lt;&gt; &quot;0&quot;" />
+          <Publish Property="SHOWGPU_REG" Value="0" Condition="NOT SHOWGPU OR SHOWGPU = &quot;#0&quot; OR SHOWGPU = &quot;0&quot;" />
           <Publish Event="EndDialog" Value="Return" />
         </Control>
         <Control Id="Cancel" Type="PushButton" X="407" Y="304" Width="70" Height="22" Cancel="yes" Text="取消">
